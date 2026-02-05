@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Global Styles --- */
+        :root {
+            --primary-color: #6C63FF;
+            /* Purple accent */
+            --secondary-color: #2F2E41;
+            /* Dark Grey */
+            --bg-color: #ffffff;
+            --bg-light: #f9f9f9;
+            --text-color: #333;
+            --text-light: #666;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .bg-light {
+            background-color: var(--bg-light);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--secondary-color);
+        }
+
+        /* --- Buttons --- */
+        .btn,
+        .btn-primary {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary-color);
+            color: #fff;
+            border-radius: 5px;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .btn:hover,
+        .btn-primary:hover {
+            background: #5a52d5;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            margin-left: 10px;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: #fff;
+        }
+
+        /* --- Navigation --- */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links a:not(.btn-primary) {
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:not(.btn-primary):hover {
+            color: var(--primary-color);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        .hero .highlight {
+            color: var(--primary-color);
+        }
+
+        .hero h2 {
+            font-size: 2rem;
+            font-weight: 400;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .hero-buttons {
+            margin-top: 30px;
+        }
+
+        /* --- Skills Section --- */
+        .about-text {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 50px auto;
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+
+        .skills-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .skill-card {
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: var(--secondary-color);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        /* --- Projects Section --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-image {
+            height: 200px;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            /* Default gradient placeholder */
+            width: 100%;
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .project-info h3 {
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        .project-info p {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .link-text {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--secondary-color);
+            color: #fff;
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        footer h2 {
+            margin-bottom: 15px;
+        }
+
+        .email-link {
+            display: block;
+            font-size: 1.5rem;
+            margin: 20px 0;
+            font-weight: 300;
+        }
+
+        .socials a {
+            margin: 0 10px;
+            color: #bbb;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .socials a:hover {
+            color: #fff;
+        }
+
+        .copyright {
+            margin-top: 40px;
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        /* --- Responsive Media Queries --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                /* Hide nav links on very small screens for simplicity */
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">Pawan.</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact" class="btn-primary">Contact Me</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Hi, I'm <span class="highlight">Pawan</span></h1>
+            <h2>Creative Web Developer & Designer</h2>
+            <p>I build accessible, pixel-perfect, and performant web experiences.</p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn">View My Work</a>
+                <a href="#contact" class="btn btn-outline">Get in Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <p class="about-text">
+                A passionate student developer eager to build creative and functional web experiences.
+
+            </p>
+
+            <div class="skills-grid" id="skills">
+                <div class="skill-card">HTML5</div>
+                <div class="skill-card">CSS3</div>
+                <div class="skill-card">Java</div>
+                <div class="skill-card">PHP</div>
+                <div class="skill-card">SQL</div>
+                <div class="skill-card">Git</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section-padding bg-light">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid">
+
+                <div class="project-card">
+                    <div class="project-image"></div>
+                    <div class="project-info">
+                        <h3>Project 1</h3>
+                        <p>Under Construction</p>
+                        <a href="#" class="link-text">View Project &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image" style="background: linear-gradient(45deg, #2193b0, #6dd5ed);"></div>
+                    <div class="project-info">
+                        <h3>Project 2</h3>
+                        <p>Loading...</p>
+                        <a href="#" class="link-text">View Project &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image" style="background: linear-gradient(45deg, #cc2b5e, #753a88);"></div>
+                    <div class="project-info">
+                        <h3>Project 3</h3>
+                        <p>Loading please wait...</p>
+                        <a href="#" class="link-text">View Project &rarr;</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <h2>Let's Work Together</h2>
+            <p>Have a project in mind? Send me an email.</p>
+            <a href="mailto:pawankrsah3@gmail.com" class="email-link">pawankrsah3@gmail.com</a>
+
+            <div class="socials">
+                <a href="https://www.linkedin.com">LinkedIn</a>
+                <a href="https://github.com/">GitHub</a>
+                <a href="https://x.com/">Twitter</a>
+            </div>
+            <p class="copyright">&copy; 2026 Pawan. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+
+</html>
